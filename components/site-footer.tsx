@@ -4,7 +4,7 @@ import { SERVICES } from "@/lib/services";
 const footerLinks = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/#projects" },
-  { label: "ZimDrive", href: "/zimdrive" },
+  { label: "Rattle Road", href: "/rattleroad" },
   { label: "About", href: "/#why-mdl" },
   { label: "Process", href: "/#process" },
   { label: "FAQ", href: "/#faq" },

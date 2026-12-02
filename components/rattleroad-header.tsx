@@ -15,7 +15,7 @@ const menuItems = [
   { name: "Contact", href: "/#contact" },
 ];
 
-export function ZimDriveHeader() {
+export function RattleRoadHeader() {
   const [menuState, setMenuState] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const { scrollYProgress } = useScroll();
@@ -36,7 +36,7 @@ export function ZimDriveHeader() {
         className="fixed z-20 w-full pt-2 px-4"
       >
         {/*
-          Always show a solid frosted background — the ZimDrive page has a light
+          Always show a solid frosted background — the Rattle Road pages has a light
           background so we can never go transparent (text would be invisible).
           On scroll we tighten padding and deepen the shadow slightly.
         */}
@@ -56,14 +56,15 @@ export function ZimDriveHeader() {
             <Link href="/" className="flex items-center gap-2.5 shrink-0">
               <div className="relative size-7 shrink-0">
                 <Image
-                  src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/expo-logo-M8ppxWIxOKcz6thYwsG1wQ6aZhqSH2.png"
-                  alt="ZimDrive logo"
+                  src="/rattleroad/icon.png"
+                  alt=""
+                  sizes="28px"
                   fill
-                  className="object-contain"
+                  className="object-contain rounded-md"
                 />
               </div>
               <span className="font-serif font-bold text-lg tracking-tight text-foreground">
-                ZimDrive
+                Rattle Road
               </span>
               <span className="hidden sm:block h-4 w-px bg-foreground/20" />
               <span className="hidden sm:block font-sans text-xs tracking-widest uppercase text-foreground/65">
@@ -101,7 +102,7 @@ export function ZimDriveHeader() {
               onClick={() => setMenuState(!menuState)}
               aria-label={menuState ? "Close Menu" : "Open Menu"}
               aria-expanded={menuState}
-              aria-controls="zd-mobile-menu"
+              aria-controls="rr-mobile-menu"
               className="relative z-20 -m-2 p-2 block lg:hidden"
             >
               {menuState ? (
@@ -114,7 +115,7 @@ export function ZimDriveHeader() {
 
           {/* Mobile drawer */}
           {menuState && (
-            <div id="zd-mobile-menu" className="lg:hidden pb-6 rounded-2xl mb-3 border px-4 pt-4 bg-white border-black/10">
+            <div id="rr-mobile-menu" className="lg:hidden pb-6 rounded-2xl mb-3 border px-4 pt-4 bg-white border-black/10">
               <ul className="flex flex-col divide-y divide-border">
                 {menuItems.map((item, index) => (
                   <li key={index}>

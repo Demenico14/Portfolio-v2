@@ -1,6 +1,6 @@
 # Modern Digital Labs
 
-> Modern Digital Labs (MDL) is a web and app development studio based in Harare, Zimbabwe. MDL designs and builds websites and custom web applications for businesses, startups, and creators, and also handles web hosting, domain registration, and ongoing maintenance. MDL also makes ZimDrive, an Android app for practising the Zimbabwe VID provisional driving test.
+> Modern Digital Labs (MDL) is a web and app development studio based in Harare, Zimbabwe. MDL designs and builds websites and custom web applications for businesses, startups, and creators, and also handles web hosting, domain registration, and ongoing maintenance. MDL also makes Rattle Road: Hill Racing, a free cartoon physics hill-driving game for Android set across Zimbabwe.
 
 - Location: Harare, Zimbabwe (serves clients across Zimbabwe)
 - Contact: WhatsApp +263 71 131 4881 (https://wa.me/263711314881)
@@ -27,12 +27,10 @@ Overview: https://moderndigitallabs.co.zw/services
 
 ## Products
 
-- [ZimDrive](https://moderndigitallabs.co.zw/zimdrive): Android app for Zimbabwean learner drivers preparing for the VID provisional driving test, with timed mock exams, road signs, study notes, a daily challenge, and progress tracking. Coming soon to Google Play; join the waitlist on WhatsApp. ZimDrive is not affiliated with or endorsed by the VID or the Government of Zimbabwe.
+- [Rattle Road: Hill Racing](https://moderndigitallabs.co.zw/rattleroad): Free Android physics hill-driving game set across Zimbabwe (Rural Roads, Harare, Matobo Hills, Eastern Highlands, Hwange, Kariba, Victoria Falls, Great Zimbabwe). Six vehicles, garage upgrades and styling, missions, tricks, daily challenges and ghost runs. No ads, no data collected, works offline. Coming soon to Google Play.
 
 ## Optional
 
 - [Privacy Policy](https://moderndigitallabs.co.zw/privacy)
 - [Terms & Conditions](https://moderndigitallabs.co.zw/terms)
-- [ZimDrive Privacy Policy](https://moderndigitallabs.co.zw/zimdrive/privacy)
-- [ZimDrive Terms](https://moderndigitallabs.co.zw/zimdrive/terms)
-- [ZimDrive Account Deletion](https://moderndigitallabs.co.zw/zimdrive/delete-account)
+- [Rattle Road Privacy Policy](https://moderndigitallabs.co.zw/rattleroad/privacy)

@@ -8,8 +8,3 @@ export const WHATSAPP_DISPLAY = "+263 711 314 881";
 export function whatsappLink(message: string, ref: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`${message} [ref: ${ref}]`)}`;
 }
-
-export const ZIMDRIVE_WAITLIST_URL = whatsappLink(
-  "Hi MDL, please add me to the ZimDrive waitlist and let me know when the app launches on Google Play.",
-  "zimdrive-waitlist",
-);

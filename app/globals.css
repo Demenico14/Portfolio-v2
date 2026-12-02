@@ -243,7 +243,7 @@ html {
 .legal-prose a {
   @apply font-medium underline underline-offset-2;
 }
-/* ZimDrive variant — orange accent links */
-.legal-prose-zd a {
+/* Rattle Road variant — orange accent links */
+.legal-prose-rr a {
   color: #c2410c;
 }

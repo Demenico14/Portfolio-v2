@@ -16,10 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    { url: `${BASE_URL}/zimdrive`, lastModified: "2026-11-27", changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/zimdrive/privacy`, lastModified: "2026-06-03", changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE_URL}/zimdrive/terms`, lastModified: "2026-06-03", changeFrequency: "yearly", priority: 0.3 },
-    { url: `${BASE_URL}/zimdrive/delete-account`, lastModified: "2026-06-03", changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE_URL}/rattleroad`, lastModified: "2026-12-02", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/rattleroad/privacy`, lastModified: "2026-12-02", changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/privacy`, lastModified: "2026-05-29", changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/terms`, lastModified: "2026-05-29", changeFrequency: "yearly", priority: 0.3 },
   ];
