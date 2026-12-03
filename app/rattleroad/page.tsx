@@ -3,11 +3,17 @@
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mountain, PawPrint, Truck, Wrench, Trophy, CloudRain, Bird, ShieldCheck } from "lucide-react";
+import { ArrowRight, Mountain, PawPrint, Truck, Wrench, Trophy, CloudRain, Bird, ShieldCheck, MessageCircle, Mail, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RattleRoadHeader } from "@/components/rattleroad-header";
 import RattleRoadFooter from "@/components/rattleroad-footer";
-import { RATTLE_ROAD_PLAY_LIVE, RATTLE_ROAD_PLAY_URL } from "@/lib/rattleroad";
+import {
+  RATTLE_ROAD_PLAY_LIVE,
+  RATTLE_ROAD_PLAY_URL,
+  RATTLE_ROAD_TESTING_URL,
+  RATTLE_ROAD_TESTER_EMAIL_URL,
+  RATTLE_ROAD_TESTER_WHATSAPP_URL,
+} from "@/lib/rattleroad";
 
 // ─── Motion helpers ───────────────────────────────────────────────────────────
 const fadeUp: Variants = {
@@ -74,8 +80,29 @@ const promises = [
   "Progress saved only on your phone",
 ];
 
+const testerSteps = [
+  {
+    title: "Ask to join",
+    desc: "Send us the Gmail address you use on Google Play and we'll add you to the tester list.",
+    links: [
+      { label: "WhatsApp us", href: RATTLE_ROAD_TESTER_WHATSAPP_URL, icon: <MessageCircle className="size-4" /> },
+      { label: "Email us", href: RATTLE_ROAD_TESTER_EMAIL_URL, icon: <Mail className="size-4" /> },
+    ],
+  },
+  {
+    title: "Opt in on the web",
+    desc: "Once you're on the list, open the testing page signed in with that same Google account and tap \"Become a tester\".",
+    links: [{ label: "Opt in on Google Play", href: RATTLE_ROAD_TESTING_URL, icon: <ExternalLink className="size-4" /> }],
+  },
+  {
+    title: "Install from Google Play",
+    desc: "Install Rattle Road from its Google Play page on your Android phone, then play and tell us what you think.",
+    links: [{ label: "Open on Google Play", href: RATTLE_ROAD_PLAY_URL, icon: <ExternalLink className="size-4" /> }],
+  },
+];
+
 // ─── Sub-components ───────────────────────────────────────────────────────────
-function PlayButton({ dark = false }: { dark?: boolean }) {
+function PlayButton() {
   const className = "h-12 rounded-full pl-6 pr-5 text-base font-semibold";
   if (RATTLE_ROAD_PLAY_LIVE) {
     return (
@@ -87,15 +114,14 @@ function PlayButton({ dark = false }: { dark?: boolean }) {
       </Button>
     );
   }
+  // Until the public listing is live, point people at the tester sign-up section instead.
   return (
-    <span
-      aria-disabled="true"
-      className={`inline-flex items-center justify-center whitespace-nowrap ${className} pr-6 border ${
-        dark ? "border-white/20 text-white/80" : "border-border text-foreground/70"
-      }`}
-    >
-      Coming soon to Google Play
-    </span>
+    <Button size="lg" className={className} style={{ background: ORANGE, color: NAVY }} asChild>
+      <a href="#testers">
+        Become an early tester
+        <ArrowRight className="ml-2 size-4" />
+      </a>
+    </Button>
   );
 }
 
@@ -320,6 +346,74 @@ export default function RattleRoadPage() {
         </div>
       </section>
 
+      {/* ══════════ EARLY TESTERS ══════════ */}
+      <section id="testers" className="scroll-mt-24 py-24 md:py-32 border-t border-border bg-card">
+        <div className="mx-auto max-w-7xl px-6 lg:px-12">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="mb-14 text-center"
+          >
+            <motion.p variants={fadeUp} className="text-xs font-sans font-semibold uppercase tracking-widest" style={{ color: "#C2410C" }}>
+              Early access
+            </motion.p>
+            <motion.h2 variants={fadeUp} className="mt-3 font-serif text-3xl md:text-4xl font-bold text-balance text-foreground">
+              Hi all! Want to play it first?
+            </motion.h2>
+            <motion.p variants={fadeUp} className="mt-4 mx-auto max-w-xl text-base text-foreground/65 leading-relaxed font-sans">
+              Rattle Road is in testing on Google Play. If you'd like to become a tester and help shape the game before
+              launch, here's how to get in.
+            </motion.p>
+          </motion.div>
+
+          <motion.ol
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.05 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto"
+          >
+            {testerSteps.map((step, i) => (
+              <motion.li
+                key={step.title}
+                variants={fadeUp}
+                className="rounded-2xl border border-border bg-background p-6 flex flex-col gap-3"
+              >
+                <span
+                  className="flex size-10 items-center justify-center rounded-xl font-serif text-lg font-bold"
+                  style={{ background: ORANGE, color: NAVY }}
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="font-serif text-base font-bold text-foreground">{step.title}</h3>
+                <p className="text-sm text-foreground/65 leading-relaxed font-sans">{step.desc}</p>
+                <div className="mt-auto pt-2 flex flex-wrap gap-2">
+                  {step.links.map((l) => (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target={l.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted transition-colors"
+                    >
+                      {l.icon}
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              </motion.li>
+            ))}
+          </motion.ol>
+
+          <p className="mt-10 text-center text-sm text-foreground/60 font-sans">
+            Testing links: <a href={RATTLE_ROAD_TESTING_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">{RATTLE_ROAD_TESTING_URL}</a>
+          </p>
+        </div>
+      </section>
+
       {/* ══════════ CTA ══════════ */}
       <section className="py-24 md:py-32 border-t border-border" style={{ background: NAVY }}>
         <div className="mx-auto max-w-2xl px-6 text-center">
@@ -334,7 +428,7 @@ export default function RattleRoadPage() {
               Rattle Road: Hill Racing is a free game for Android by Modern Digital Labs.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <PlayButton dark />
+              <PlayButton />
               <Button
                 size="lg"
                 variant="ghost"
