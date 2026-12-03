@@ -53,7 +53,7 @@ export default function ProjectsSection() {
           <div className="mt-10 border-t border-white/10 pt-6">
             <h3 className="display text-2xl">Rattle Road: Hill Racing</h3>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
-              Coming soon to Google Play. A cartoon physics hill-driving game across Zimbabwe, from Rural Roads to Victoria Falls, with six vehicles to upgrade and style.
+              Now in early access on Google Play. A cartoon physics hill-driving game across Zimbabwe, from Rural Roads to Victoria Falls, with six vehicles to upgrade and style.
             </p>
             <Link href="/rattleroad" className="btn-solid mt-6">
               View Rattle Road

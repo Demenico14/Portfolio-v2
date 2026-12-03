@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     { url: `${BASE_URL}/rattleroad`, lastModified: "2026-12-02", changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/rattleroad/early-access`, lastModified: "2026-12-03", changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/rattleroad/privacy`, lastModified: "2026-12-02", changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/privacy`, lastModified: "2026-05-29", changeFrequency: "yearly", priority: 0.3 },
     { url: `${BASE_URL}/terms`, lastModified: "2026-05-29", changeFrequency: "yearly", priority: 0.3 },

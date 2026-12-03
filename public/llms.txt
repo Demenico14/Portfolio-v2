@@ -27,7 +27,7 @@ Overview: https://moderndigitallabs.co.zw/services
 
 ## Products
 
-- [Rattle Road: Hill Racing](https://moderndigitallabs.co.zw/rattleroad): Free Android physics hill-driving game set across Zimbabwe (Rural Roads, Harare, Matobo Hills, Eastern Highlands, Hwange, Kariba, Victoria Falls, Great Zimbabwe). Six vehicles, garage upgrades and styling, missions, tricks, daily challenges and ghost runs. No ads, no data collected, works offline. Coming soon to Google Play.
+- [Rattle Road: Hill Racing](https://moderndigitallabs.co.zw/rattleroad): Free Android physics hill-driving game set across Zimbabwe (Rural Roads, Harare, Matobo Hills, Eastern Highlands, Hwange, Kariba, Victoria Falls, Great Zimbabwe). Six vehicles, garage upgrades and styling, missions, tricks, daily challenges and ghost runs. No ads, no data collected, works offline. In early access on Google Play: anyone with an Android phone can join at https://play.google.com/apps/testing/com.mdl.rattleroad ([details](https://moderndigitallabs.co.zw/rattleroad/early-access)).
 
 ## Optional
 

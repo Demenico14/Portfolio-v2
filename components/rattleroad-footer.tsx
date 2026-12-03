@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 const links = [
+  { label: "Early Access", href: "/rattleroad/early-access" },
   { label: "Privacy Policy", href: "/rattleroad/privacy" },
   { label: "Modern Digital Labs", href: "/" },
 ];
