@@ -62,6 +62,11 @@ export default function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a href="https://trafficpeak.io" className="mono-label inline-block py-2 text-[10px] text-ink/60 transition-colors hover:text-ink">
+                  Boost Your Website Traffic with TrafficPeak
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
