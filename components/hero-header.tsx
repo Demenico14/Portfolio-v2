@@ -1,139 +1,156 @@
 'use client'
 import Link from 'next/link'
 import React from 'react'
-import { cn } from '@/lib/utils'
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
+import { SERVICES } from '@/lib/services'
 
-const left = [
+const links = [
     { name: 'Services', href: '/services' },
     { name: 'Work', href: '/#projects' },
+    { name: 'Why MDL', href: '/#why-mdl' },
+    { name: 'Process', href: '/#process' },
+    { name: 'FAQ', href: '/#faq' },
+    { name: 'Contact', href: '/#contact' },
 ]
-const right = [
-    { name: 'About', href: '/#why-mdl' },
-    { name: 'Start a project', href: '/#contact' },
-]
-const all = [...left, { name: 'Process', href: '/#process' }, { name: 'FAQ', href: '/#faq' }, right[0], right[1]]
 
-/** Reads the data-nav-theme of whatever section sits under the bar. */
-function useNavTheme() {
-    const [theme, setTheme] = React.useState<'light' | 'dark'>('light')
-    React.useEffect(() => {
-        let raf = 0
-        const check = () => {
-            raf = 0
-            const hits = document.elementsFromPoint(window.innerWidth / 2, 36)
-            for (const el of hits) {
-                const host = (el as HTMLElement).closest<HTMLElement>('[data-nav-theme]')
-                if (host) {
-                    setTheme(host.dataset.navTheme === 'dark' ? 'dark' : 'light')
-                    return
-                }
-            }
-        }
-        const queue = () => {
-            if (!raf) raf = requestAnimationFrame(check)
-        }
-        queue()
-        window.addEventListener('scroll', queue, { passive: true })
-        window.addEventListener('resize', queue)
-        window.addEventListener('mdl:navtheme', queue)
-        return () => {
-            cancelAnimationFrame(raf)
-            window.removeEventListener('scroll', queue)
-            window.removeEventListener('resize', queue)
-            window.removeEventListener('mdl:navtheme', queue)
-        }
-    }, [])
-    return theme
-}
+const ease = [0.22, 1, 0.36, 1] as const
 
-function NavItem({ index, name, href, onClick }: { index: number; name: string; href: string; onClick?: () => void }) {
-    return (
-        <Link href={href} onClick={onClick} className="group mono-label inline-flex items-center gap-2 py-3 text-[11px]">
-            <span className="opacity-55 transition-opacity duration-200 group-hover:opacity-100">[{String(index).padStart(2, '0')}]</span>
-            <span className="relative">
-                {name}
-                <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
-            </span>
-        </Link>
-    )
-}
-
+/** Floating pill bar: logo tile on the left, a solid call to action and a round menu button on the right. */
 export const HeroHeader = () => {
     const [open, setOpen] = React.useState(false)
-    const theme = useNavTheme()
-    const onDark = theme === 'dark' || open
+    const [scrolled, setScrolled] = React.useState(false)
+
+    React.useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 12)
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
+    }, [])
 
     React.useEffect(() => {
         document.documentElement.style.overflow = open ? 'hidden' : ''
         const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
         window.addEventListener('keydown', onKey)
-        return () => window.removeEventListener('keydown', onKey)
+        return () => {
+            document.documentElement.style.overflow = ''
+            window.removeEventListener('keydown', onKey)
+        }
     }, [open])
 
-    return (
-        <header className={cn('fixed inset-x-0 top-0 z-30 transition-colors duration-500', onDark ? 'text-white' : 'text-ink')}>
-            {/* Soft scrim so the bar stays legible over scrolling content */}
-            <div
-                aria-hidden="true"
-                className={cn(
-                    'pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b to-transparent transition-colors duration-500',
-                    onDark ? 'from-stage-deep/95 via-stage-deep/70' : 'from-paper/95 via-paper/70'
-                )}
-            />
-            <nav className="relative mx-auto grid max-w-[90rem] grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center px-6 pt-3 lg:px-12" aria-label="Main">
-                <ul className="hidden items-center gap-10 lg:flex">
-                    {left.map((item, i) => (
-                        <li key={item.name}>
-                            <NavItem index={i + 1} {...item} />
-                        </li>
-                    ))}
-                </ul>
+    const close = () => setOpen(false)
 
-                <Link href="/" className="col-start-1 flex items-center gap-3 whitespace-nowrap justify-self-start py-3 lg:col-start-2 lg:justify-self-center" aria-label="Modern Digital Labs, home">
-                    <span className="font-serif text-[0.95rem] font-bold tracking-[0.02em]">MDL</span>
-                    <span className="h-3.5 w-px bg-current opacity-30" />
-                    <span className="font-serif text-[0.62rem] font-semibold uppercase tracking-[0.22em] sm:text-[0.7rem] sm:tracking-[0.28em]">Modern Digital Labs</span>
+    return (
+        <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+            <motion.nav
+                aria-label="Main"
+                initial={{ y: -24, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.8, ease, delay: 0.1 }}
+                className={`relative mx-auto flex max-w-[90rem] items-center justify-between rounded-full border p-1.5 text-ink backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ${
+                    scrolled || open
+                        ? 'border-ink/[0.06] bg-white/80 shadow-[0_10px_30px_-12px_rgb(11_17_32/0.25)]'
+                        : 'border-white/60 bg-white/55'
+                }`}
+            >
+                <Link href="/" onClick={close} aria-label="Modern Digital Labs, home" className="group flex items-center gap-3">
+                    <span className="grid size-10 place-items-center rounded-[11px] bg-ink font-serif text-[0.78rem] font-bold tracking-[0.04em] text-white transition-transform duration-300 group-hover:rotate-[-6deg]">
+                        MDL
+                    </span>
+                    <span className="hidden font-serif text-[0.68rem] font-semibold uppercase tracking-[0.26em] sm:inline">
+                        Modern Digital Labs
+                    </span>
                 </Link>
 
-                <ul className="hidden items-center justify-end gap-10 lg:flex">
-                    {right.map((item, i) => (
-                        <li key={item.name}>
-                            <NavItem index={i + 3} {...item} />
-                        </li>
-                    ))}
-                </ul>
-
-                <button
-                    type="button"
-                    onClick={() => setOpen((o) => !o)}
-                    aria-expanded={open}
-                    aria-controls="mobile-menu"
-                    className="mono-label col-start-2 -mr-2 justify-self-end p-3 text-[11px] lg:hidden"
-                >
-                    [{open ? 'Close' : 'Menu'}]
-                </button>
-            </nav>
-
-            {open && (
-                <div id="mobile-menu" className="fixed inset-0 -z-10 flex flex-col bg-stage-deep px-6 pb-10 pt-24 lg:hidden">
-                    <div aria-hidden="true" className="stage-columns pointer-events-none absolute inset-0" />
-                    <ul className="relative flex flex-1 flex-col justify-center">
-                        {all.map((item, i) => (
-                            <li key={item.name} className="border-t border-white/10 last:border-b">
-                                <Link
-                                    href={item.href}
-                                    onClick={() => setOpen(false)}
-                                    className="flex items-baseline gap-4 py-4 text-white"
-                                >
-                                    <span className="mono-label text-[11px] text-signal-soft">[{String(i + 1).padStart(2, '0')}]</span>
-                                    <span className="display text-3xl">{item.name}</span>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                    <p className="mono-label relative text-[10px] text-white/50">Harare, Zimbabwe</p>
+                <div className="flex items-center gap-1.5">
+                    <Link
+                        href="/#contact"
+                        onClick={close}
+                        className="group inline-flex h-10 items-center gap-2 rounded-full bg-ink pl-5 pr-4 text-[0.85rem] font-medium text-white transition-colors duration-200 hover:bg-signal-deep"
+                    >
+                        Start a project
+                        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+                    </Link>
+                    <button
+                        type="button"
+                        onClick={() => setOpen((o) => !o)}
+                        aria-expanded={open}
+                        aria-controls="site-menu"
+                        aria-label={open ? 'Close menu' : 'Open menu'}
+                        className="relative grid size-10 place-items-center rounded-full border border-ink/10 bg-white transition-colors hover:bg-paper"
+                    >
+                        <span className={`absolute h-[1.5px] w-4 bg-ink transition-transform duration-300 ${open ? 'rotate-45' : '-translate-y-[3px]'}`} />
+                        <span className={`absolute h-[1.5px] w-4 bg-ink transition-transform duration-300 ${open ? '-rotate-45' : 'translate-y-[3px]'}`} />
+                    </button>
                 </div>
-            )}
+            </motion.nav>
+
+            <AnimatePresence>
+                {open && (
+                    <>
+                        <motion.div
+                            key="scrim"
+                            aria-hidden="true"
+                            onClick={close}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="fixed inset-0 -z-10 bg-ink/20 backdrop-blur-sm"
+                        />
+                        <motion.div
+                            key="menu"
+                            id="site-menu"
+                            initial={{ opacity: 0, y: -16, scale: 0.98 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                            transition={{ duration: 0.45, ease }}
+                            className="relative mx-auto mt-2 max-h-[calc(100svh-6rem)] max-w-[90rem] origin-top overflow-y-auto rounded-[28px] bg-white p-6 text-ink shadow-[0_30px_60px_-20px_rgb(11_17_32/0.35)] sm:p-10"
+                        >
+                            <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
+                                <ul>
+                                    {links.map((item, i) => (
+                                        <motion.li
+                                            key={item.name}
+                                            initial={{ opacity: 0, y: 24 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ duration: 0.55, ease, delay: 0.05 + i * 0.045 }}
+                                        >
+                                            <Link
+                                                href={item.href}
+                                                onClick={close}
+                                                className="group flex items-baseline gap-4 py-1.5 text-[clamp(2rem,5vw,3.6rem)] leading-[1.05]"
+                                            >
+                                                <span className="mono-label text-[11px] text-ink/40">{String(i + 1).padStart(2, '0')}</span>
+                                                <span className="display transition-colors duration-300 group-hover:text-signal-deep">{item.name}</span>
+                                            </Link>
+                                        </motion.li>
+                                    ))}
+                                </ul>
+                                <motion.div
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    transition={{ duration: 0.5, delay: 0.3 }}
+                                    className="flex flex-col justify-between gap-8 md:border-l md:border-ink/10 md:pl-10"
+                                >
+                                    <div>
+                                        <p className="mono-label text-[11px] text-ink/50">Services</p>
+                                        <ul className="mt-4 space-y-2">
+                                            {SERVICES.map((s) => (
+                                                <li key={s.slug}>
+                                                    <Link href={`/services/${s.slug}`} onClick={close} className="text-[0.95rem] text-ink/75 transition-colors hover:text-ink">
+                                                        {s.name}
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    <p className="mono-label text-[11px] text-ink/50">Harare, Zimbabwe</p>
+                                </motion.div>
+                            </div>
+                        </motion.div>
+                    </>
+                )}
+            </AnimatePresence>
         </header>
     )
 }

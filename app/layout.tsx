@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geist_Mono, Montserrat, Open_Sans } from 'next/font/google'
+import { Geist_Mono, Inter_Tight, Montserrat, Open_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import MotionProvider from '@/components/motion-provider'
@@ -8,6 +8,7 @@ import { SERVICES } from '@/lib/services'
 const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 const _montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
 const _openSans = Open_Sans({ subsets: ["latin"], variable: "--font-open-sans" });
+const _interTight = Inter_Tight({ subsets: ["latin"], variable: "--font-inter-tight" });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://moderndigitallabs.co.zw'),
@@ -144,7 +145,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background" style={{ colorScheme: 'light' }}>
-      <body className={`font-sans antialiased ${_montserrat.variable} ${_openSans.variable} ${_geistMono.variable}`}>
+      <body className={`font-sans antialiased ${_montserrat.variable} ${_openSans.variable} ${_geistMono.variable} ${_interTight.variable}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}

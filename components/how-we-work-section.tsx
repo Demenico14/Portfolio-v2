@@ -1,58 +1,107 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import WordReveal from "@/components/home/word-reveal";
+import RollingNumber from "@/components/home/rolling-number";
+import { SERVICE_CARDS } from "@/lib/showcase";
+import Image from "next/image";
 
 const steps = [
-  { title: "Planning", description: "Understanding your goals and project requirements." },
-  { title: "Design", description: "Creating clean and user-friendly layouts." },
-  { title: "Development", description: "Building and testing the final product." },
-  { title: "Launch", description: "Deployment, hosting setup, and support." },
+  { title: "Planning", description: "Understanding your goals and project requirements.", img: SERVICE_CARDS[3] },
+  { title: "Design", description: "Creating clean and user-friendly layouts.", img: SERVICE_CARDS[0] },
+  { title: "Development", description: "Building and testing the final product.", img: SERVICE_CARDS[1] },
+  { title: "Launch", description: "Deployment, hosting setup, and support.", img: SERVICE_CARDS[2] },
 ];
 
-/** The process drawn as a measuring rule: the fill advances as the section scrolls through. */
+function StepCard({ step, i }: { step: (typeof steps)[number]; i: number }) {
+  return (
+    <article className="relative flex h-full min-h-0 w-[min(82vw,30rem)] shrink-0 flex-col overflow-hidden rounded-[32px] bg-white p-7 shadow-[0_30px_60px_-34px_rgb(11_17_32/0.4)] md:p-9 lg:w-[34rem]">
+      <div className="flex items-start justify-between">
+        <RollingNumber value={String(i + 1).padStart(2, "0")} className="display text-[clamp(4rem,8vw,7rem)] font-medium tracking-[-0.06em] text-ink" />
+        <span className="mono-label mt-3 text-[11px] text-ink/45">Step {i + 1} of 4</span>
+      </div>
+      <div className="relative my-4 min-h-0 w-full flex-1">
+        <Image src={step.img.src} alt="" fill sizes="300px" className="float-idle object-contain" style={{ animationDelay: `${-i * 1.7}s` }} />
+      </div>
+      <h3 className="display text-3xl tracking-[-0.035em] md:text-4xl">{step.title}</h3>
+      <p className="mt-3 max-w-xs leading-relaxed text-ink/60">{step.description}</p>
+    </article>
+  );
+}
+
+/**
+ * The process as a row of large cards. On wide screens the section pins and the row
+ * slides sideways as you scroll; on phones the cards simply stack.
+ */
 export default function HowWeWorkSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.55"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const ref = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [distance, setDistance] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
+  const x = useTransform(p, [0.05, 0.95], [0, -distance]);
+  const bar = useTransform(p, [0.05, 0.95], [0, 1]);
+
+  useEffect(() => {
+    const measure = () => {
+      const t = track.current;
+      if (!t) return;
+      setDistance(Math.max(0, t.scrollWidth - window.innerWidth + 48));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
 
   return (
-    <section id="process" data-nav-theme="dark" className="relative bg-stage-deep pb-28 text-white md:pb-40">
-      <div aria-hidden="true" className="stage-columns pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto max-w-[90rem] px-6 lg:px-12">
-        <div className="flex flex-col gap-4 border-t border-white/10 pt-16 md:flex-row md:items-end md:justify-between md:pt-24">
-          <h2 className="display text-4xl md:text-5xl">How we work</h2>
-          <p className="max-w-sm text-sm leading-relaxed text-white/60 md:text-right">
+    <div id="process">
+      {/* Wide screens: pinned sideways track */}
+      <section ref={ref} className="relative hidden bg-canvas text-ink lg:block" style={{ height: reduce ? "auto" : `calc(100svh + ${distance}px)` }}>
+        <div className={reduce ? "py-24" : "sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden"}>
+          <div className="mx-auto mb-8 mt-16 flex w-full max-w-[90rem] items-end justify-between gap-8 px-12">
+            <WordReveal text="How we work" className="text-[clamp(2.4rem,5vw,4.6rem)] font-medium leading-[0.95] tracking-[-0.045em]" />
+            <p className="max-w-sm pb-2 text-right leading-relaxed text-ink/60">
+              A transparent, collaborative process designed to deliver results from day one.
+            </p>
+          </div>
+          <motion.div ref={track} style={{ x: reduce ? 0 : x }} className={`flex h-[min(66svh,44rem)] gap-5 pl-12 pr-12 ${reduce ? "overflow-x-auto" : ""}`}>
+            {steps.map((s, i) => (
+              <StepCard key={s.title} step={s} i={i} />
+            ))}
+          </motion.div>
+          <div className="mx-auto mt-10 w-full max-w-[90rem] px-12">
+            <div className="h-[2px] overflow-hidden rounded-full bg-ink/10">
+              <motion.div style={{ scaleX: bar }} className="h-full origin-left bg-ink" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Phones and tablets: stacked */}
+      <section className="bg-canvas py-24 text-ink lg:hidden">
+        <div className="px-5 sm:px-8">
+          <WordReveal text="How we work" className="text-[clamp(2.4rem,9vw,4rem)] font-medium leading-[0.95] tracking-[-0.045em]" />
+          <p className="mt-5 max-w-sm leading-relaxed text-ink/60">
             A transparent, collaborative process designed to deliver results from day one.
           </p>
-        </div>
-
-        <div ref={ref} className="relative mt-16 md:mt-24">
-          {/* Rule: minor ticks every 2.5%, major ticks at each step */}
-          <div aria-hidden="true" className="relative hidden h-6 md:block">
-            <div
-              className="absolute inset-x-0 bottom-0 h-3"
-              style={{
-                backgroundImage: "linear-gradient(to right, rgb(191 219 254 / 0.28) 1px, transparent 1px)",
-                backgroundSize: "2.5% 100%",
-              }}
-            />
-            <div className="absolute inset-x-0 bottom-0 h-px bg-white/20" />
-            <motion.div style={{ scaleX: fill }} className="absolute inset-x-0 bottom-0 h-px origin-left bg-signal-soft" />
-          </div>
-
-          <ol className="grid gap-10 md:grid-cols-4 md:gap-0">
-            {steps.map(({ title, description }, i) => (
-              <li key={title} className="relative md:pr-10">
-                <span aria-hidden="true" className="absolute -top-6 left-0 hidden h-6 w-px bg-blueprint/70 md:block" />
-                <p className="mono-label text-[11px] text-signal-soft md:mt-5">[{String(i + 1).padStart(2, "0")}]</p>
-                <h3 className="display mt-3 text-2xl">{title}</h3>
-                <p className="mt-2 max-w-[16rem] text-sm leading-relaxed text-white/60">{description}</p>
-              </li>
+          <div className="mt-10 flex flex-col items-center gap-4">
+            {steps.map((s, i) => (
+              <motion.div
+                key={s.title}
+                className="h-[30rem] w-full max-w-[30rem] [&>article]:w-full"
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <StepCard step={s} i={i} />
+              </motion.div>
             ))}
-          </ol>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

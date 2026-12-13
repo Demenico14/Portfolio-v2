@@ -1,5 +1,8 @@
-import BuildStage from "@/components/build-stage";
 import { HeroHeader } from "@/components/hero-header";
+import Hero from "@/components/home/hero";
+import CardRing from "@/components/home/card-ring";
+import CardWall from "@/components/home/card-wall";
+import ServicesShowcase from "@/components/home/services-showcase";
 import WhyMdlSection from "@/components/why-mdl-section";
 import HowWeWorkSection from "@/components/how-we-work-section";
 import ProjectsSection from "@/components/projects-section";
@@ -9,10 +12,13 @@ import SiteFooter from "@/components/site-footer";
 
 export default function Home() {
   return (
-    <div className="relative w-full overflow-x-clip bg-stage-deep">
+    <div className="relative w-full overflow-x-clip bg-canvas">
       <HeroHeader />
       <main>
-        <BuildStage />
+        <Hero />
+        <CardRing />
+        <CardWall />
+        <ServicesShowcase />
         <WhyMdlSection />
         <HowWeWorkSection />
         <ProjectsSection />
