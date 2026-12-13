@@ -9,10 +9,12 @@ import ProjectsSection from "@/components/projects-section";
 import FaqSection from "@/components/faq-section";
 import ContactSection from "@/components/contact-section";
 import SiteFooter from "@/components/site-footer";
+import PageLoader from "@/components/home/page-loader";
 
 export default function Home() {
   return (
     <div className="relative w-full overflow-x-clip bg-canvas">
+      <PageLoader />
       <HeroHeader />
       <main>
         <Hero />
