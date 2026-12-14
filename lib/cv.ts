@@ -38,6 +38,8 @@ export const EXPERIENCE = [
     points: [
       "Research and innovation: research design, root-cause analysis, benchmarking, data quality and Power BI dashboards, with each project measured against a baseline.",
       "Business information systems: service desk, incident, problem and change management, systems documentation and rapid low-code pilots.",
+      "Workflow automation and integrations, customer and market intelligence (occupancy, ADR, RevPAR), and network security and resilience.",
+      "Building AI systems for price determination, and a Privacy Gateway.",
     ],
   },
   {
