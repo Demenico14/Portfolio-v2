@@ -75,7 +75,8 @@ export default function AboutHero() {
       >
         <p className="font-body text-lg leading-relaxed text-tangerine md:col-span-5 md:col-start-7 md:text-xl">
           I&apos;m the developer behind Modern Digital Labs: an AI and machine learning graduate from the University of
-          Zimbabwe who builds web apps, fintech systems and AI tools, here in Harare.
+          Zimbabwe who builds web apps, fintech systems and AI tools, here in Harare. Right now I&apos;m also a Research
+          &amp; Innovation Graduate Trainee at Rainbow Towers Hotel.
         </p>
         <div className="font-body flex flex-wrap gap-2 md:col-span-5 md:col-start-7">
           <a href={PERSON.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-full bg-char px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-tangerine">

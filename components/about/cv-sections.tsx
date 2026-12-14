@@ -79,7 +79,7 @@ export function Experience() {
     <section className="bg-cream px-4 py-24 sm:px-6 sm:py-32">
       <SectionHead label="Professional experience" title={<>Where I&apos;ve<br />worked</>} />
       {EXPERIENCE.map((job) => (
-        <motion.article key={job.company} {...rise} className="grid gap-8 border-t-2 border-char pt-8 md:grid-cols-12">
+        <motion.article key={job.company} {...rise} className="mb-20 grid gap-8 border-t-2 border-char pt-8 last:mb-0 md:grid-cols-12">
           <div className="md:col-span-5">
             <h3 className="font-display text-[clamp(2rem,4vw,3.4rem)] uppercase leading-[0.9] text-tangerine">{job.company}</h3>
             <p className="font-body mt-3 text-lg font-medium text-char">{job.role}</p>

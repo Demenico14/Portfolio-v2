@@ -30,6 +30,18 @@ export const AWARD = {
 
 export const EXPERIENCE = [
   {
+    company: "Rainbow Towers Hotel",
+    role: "Graduate Trainee, Research & Innovation",
+    period: "Sep 2026 – Present",
+    summary:
+      "Rainbow Tourism Group's Graduate Trainee Research & Innovation Programme: turning hotel business problems into measurable digital, research and innovation outcomes.",
+    points: [
+      "Research and innovation: research design, root-cause analysis, benchmarking, data quality and Power BI dashboards, with each project measured against a baseline.",
+      "Business information systems: service desk, incident, problem and change management, systems documentation and rapid low-code pilots.",
+      "Next on the programme: workflow automation and integrations, customer and market intelligence (occupancy, ADR, RevPAR), and network security and resilience.",
+    ],
+  },
+  {
     company: "Strategic Information Systems",
     role: "Software Engineering Intern",
     period: "Nov 2024 – Nov 2025",
