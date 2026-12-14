@@ -14,7 +14,7 @@ export default function AboutHero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // Draws a third of the way in on arrival, then the rest as you scroll.
-  const intro = useSpring(0, { stiffness: 30, damping: 16 });
+  const intro = useSpring(0, { stiffness: 70, damping: 20 });
   useEffect(() => {
     if (ready) intro.set(1);
   }, [ready, intro]);
@@ -47,7 +47,7 @@ export default function AboutHero() {
                 className="block"
                 initial={{ y: "105%" }}
                 animate={{ y: ready ? "0%" : "105%" }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 * i }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.07 * i }}
               >
                 {line}
               </motion.span>
@@ -57,20 +57,20 @@ export default function AboutHero() {
         </h1>
 
         <span className="absolute left-[40%] top-[22%] sm:left-[52%]">
-          <PopPill play={ready} rotate={-5} delay={0.5}>AI &amp; ML graduate</PopPill>
+          <PopPill play={ready} rotate={-5} delay={0.28}>AI &amp; ML graduate</PopPill>
         </span>
         <span className="absolute left-[2%] top-[56%] sm:left-[18%]">
-          <PopPill play={ready} rotate={6} delay={0.65} tone="orange">First Class Honours</PopPill>
+          <PopPill play={ready} rotate={6} delay={0.36} tone="orange">First Class Honours</PopPill>
         </span>
         <span className="absolute -bottom-6 right-[4%] sm:right-[30%]">
-          <PopPill play={ready} rotate={-3} delay={0.8}>{PERSON.role}</PopPill>
+          <PopPill play={ready} rotate={-3} delay={0.44}>{PERSON.role}</PopPill>
         </span>
       </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-        transition={{ duration: 0.7, delay: 0.9 }}
+        transition={{ duration: 0.5, delay: 0.45 }}
         className="relative z-10 mt-20 grid gap-8 sm:mt-24 md:grid-cols-12"
       >
         <p className="font-body text-lg leading-relaxed text-tangerine md:col-span-5 md:col-start-7 md:text-xl">

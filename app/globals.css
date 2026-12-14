@@ -327,7 +327,7 @@ html {
   to { transform: translateX(-50%); }
 }
 .marquee-track {
-  animation: studio-marquee 32s linear infinite;
+  animation: studio-marquee 22s linear infinite;
 }
 /* Gentle bob for the hopping 3D icons */
 @keyframes studio-hop {
@@ -335,7 +335,7 @@ html {
   50% { transform: translateY(-14px) rotate(3deg); }
 }
 .hop {
-  animation: studio-hop 1.6s ease-in-out infinite;
+  animation: studio-hop 1.2s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, .hop { animation: none; }

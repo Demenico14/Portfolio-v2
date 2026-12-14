@@ -32,7 +32,7 @@ const ICON_FOR: Record<string, string> = {
 export default function ServicesPath() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.7"] });
-  const draw = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+  const draw = useSpring(scrollYProgress, { stiffness: 220, damping: 32, mass: 0.3 });
 
   return (
     <section id="services" className="scroll-mt-20 overflow-hidden bg-cream pb-24 pt-10 sm:pb-32">
@@ -82,7 +82,7 @@ export default function ServicesPath() {
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-15% 0px" }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     className={`flex items-center gap-3 ${right ? "flex-row-reverse" : ""}`}
                   >
                     {icon && (
@@ -90,7 +90,7 @@ export default function ServicesPath() {
                         initial={{ scale: 0, rotate: -30 }}
                         whileInView={{ scale: 1, rotate: right ? 8 : -8 }}
                         viewport={{ once: true, margin: "-15% 0px" }}
-                        transition={{ type: "spring", stiffness: 300, damping: 13, delay: 0.15 }}
+                        transition={{ type: "spring", stiffness: 420, damping: 16, delay: 0.08 }}
                         className="inline-block shrink-0"
                       >
                         <Image src={icon.src} alt="" width={120} height={120} className="h-16 w-16 mix-blend-multiply sm:h-24 sm:w-24" />
@@ -104,7 +104,7 @@ export default function ServicesPath() {
                     initial={{ scale: 0, rotate: right ? 10 : -10 }}
                     whileInView={{ scale: 1, rotate: right ? 3 : -3 }}
                     viewport={{ once: true, margin: "-15% 0px" }}
-                    transition={{ type: "spring", stiffness: 320, damping: 16, delay: 0.3 }}
+                    transition={{ type: "spring", stiffness: 440, damping: 18, delay: 0.16 }}
                     className={`font-body mt-3 inline-block max-w-[19rem] rounded-2xl border-2 border-tangerine bg-cream px-4 py-2.5 text-left text-sm leading-snug text-tangerine ${right ? "origin-right" : "origin-left"}`}
                   >
                     {s.summary}

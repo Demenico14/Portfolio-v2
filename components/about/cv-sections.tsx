@@ -10,7 +10,7 @@ const rise = {
   initial: { opacity: 0, y: 40 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: "-10% 0px" },
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
 };
 
 function SectionHead({ label, title }: { label: string; title: React.ReactNode }) {
@@ -28,7 +28,7 @@ function Count({ to }: { to: number }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!inView) return;
-    const c = animate(0, to, { duration: 1.4, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setN(Math.round(v)) });
+    const c = animate(0, to, { duration: 0.9, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
   }, [inView, to]);
   return (
@@ -94,7 +94,7 @@ export function Experience() {
                   initial={{ opacity: 0, x: 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-10% 0px" }}
-                  transition={{ duration: 0.6, delay: i * 0.08 }}
+                  transition={{ duration: 0.45, delay: i * 0.05 }}
                   className="font-body flex gap-4 text-[1rem] leading-relaxed text-char/80"
                 >
                   <span className="mt-[0.55em] h-2.5 w-2.5 shrink-0 rounded-full bg-tangerine" aria-hidden="true" />

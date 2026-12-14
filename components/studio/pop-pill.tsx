@@ -22,7 +22,7 @@ const TONES = {
 export default function PopPill({ children, rotate = -4, delay = 0, play, tone = "dark", className = "" }: Props) {
   const shown = { scale: 1, rotate, opacity: 1 };
   const hidden = { scale: 0, rotate: rotate - 14, opacity: 0 };
-  const transition = { type: "spring" as const, stiffness: 420, damping: 15, delay };
+  const transition = { type: "spring" as const, stiffness: 520, damping: 17, delay };
   return (
     <motion.span
       initial={hidden}

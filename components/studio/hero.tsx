@@ -39,7 +39,7 @@ export default function StudioHero() {
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: ready ? 1 : 0 }}
-          transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 0.2 }}
+          transition={{ duration: 1, ease: [0.65, 0, 0.35, 1], delay: 0.1 }}
         />
       </motion.svg>
       <motion.svg
@@ -56,7 +56,7 @@ export default function StudioHero() {
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
           animate={{ pathLength: ready ? 1 : 0 }}
-          transition={{ duration: 1.8, ease: [0.65, 0, 0.35, 1], delay: 0.35 }}
+          transition={{ duration: 1.1, ease: [0.65, 0, 0.35, 1], delay: 0.18 }}
         />
       </motion.svg>
 
@@ -69,7 +69,7 @@ export default function StudioHero() {
                 className="block"
                 initial={{ y: "105%" }}
                 animate={{ y: ready ? "0%" : "105%" }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.08 * i }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.06 * i }}
               >
                 {line}
               </motion.span>
@@ -79,20 +79,20 @@ export default function StudioHero() {
         </h1>
 
         <span className="absolute left-[22%] top-[19%]">
-          <PopPill play={ready} rotate={-5} delay={0.55}>Independent studio</PopPill>
+          <PopPill play={ready} rotate={-5} delay={0.3}>Independent studio</PopPill>
         </span>
         <span className="absolute left-[4%] top-[47%] sm:left-[8%]">
-          <PopPill play={ready} rotate={-7} delay={0.7}>Websites &amp; web apps</PopPill>
+          <PopPill play={ready} rotate={-7} delay={0.38}>Websites &amp; web apps</PopPill>
         </span>
         <span className="absolute -bottom-[6%] right-[6%] sm:right-[10%]">
-          <PopPill play={ready} rotate={-3} delay={0.85}>No templates, no fluff</PopPill>
+          <PopPill play={ready} rotate={-3} delay={0.46}>No templates, no fluff</PopPill>
         </span>
       </motion.div>
 
       <motion.p
         initial={{ opacity: 0, y: 16 }}
         animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-        transition={{ duration: 0.7, delay: 1 }}
+        transition={{ duration: 0.5, delay: 0.45 }}
         className="font-body relative z-10 mx-auto mt-12 max-w-md px-6 text-center text-[0.98rem] leading-relaxed text-char/75 sm:mt-14 sm:text-lg"
       >
         Modern Digital Labs designs and builds websites and web apps for businesses in Harare and across Zimbabwe,
@@ -110,7 +110,7 @@ export default function StudioHero() {
             key={s.id}
             initial={{ y: 120, opacity: 0 }}
             animate={ready ? { y: 0, opacity: 1 } : { y: 120, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 180, damping: 16, delay: 0.9 + i * 0.09 }}
+            transition={{ type: "spring", stiffness: 280, damping: 18, delay: 0.4 + i * 0.06 }}
           >
             <div className="hop" style={{ animationDelay: `${i * 0.22}s` }}>
               <Image
