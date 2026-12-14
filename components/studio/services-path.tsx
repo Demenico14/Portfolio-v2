@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll } from "motion/react";
 import { SERVICES } from "@/lib/services";
 import { SERVICE_CARDS } from "@/lib/showcase";
 
@@ -32,7 +32,7 @@ const ICON_FOR: Record<string, string> = {
 export default function ServicesPath() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.7"] });
-  const draw = useSpring(scrollYProgress, { stiffness: 220, damping: 32, mass: 0.3 });
+  const draw = scrollYProgress;
 
   return (
     <section id="services" className="scroll-mt-20 overflow-hidden bg-cream pb-24 pt-10 sm:pb-32">

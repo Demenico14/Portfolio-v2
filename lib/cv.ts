@@ -32,7 +32,7 @@ export const EXPERIENCE = [
   {
     company: "Rainbow Towers Hotel",
     role: "Graduate Trainee, Research & Innovation",
-    period: "Sep 2026 – Present",
+    period: "Jul 2026 – Present",
     summary:
       "Rainbow Tourism Group's Graduate Trainee Research & Innovation Programme: turning hotel business problems into measurable digital, research and innovation outcomes.",
     points: [
