@@ -46,7 +46,7 @@ const jsonLd = {
 
 export default function ServicesIndexPage() {
   return (
-    <div className="relative w-full overflow-x-clip bg-paper text-ink">
+    <div className="font-body relative w-full overflow-x-clip bg-cream text-char">
       <JsonLd data={jsonLd} />
       <HeroHeader />
       <main>
@@ -60,8 +60,8 @@ export default function ServicesIndexPage() {
 
         <section data-nav-theme="light" className="py-24 md:py-32">
           <div className="mx-auto max-w-[90rem] px-6 lg:px-12">
-            <h2 className="display text-4xl md:text-5xl">Our services</h2>
-            <ul className="mt-10 border-t border-ink/15">
+            <h2 className="font-display text-[clamp(2.6rem,5.6vw,4.8rem)] uppercase leading-[0.88]">Our services</h2>
+            <ul className="mt-10 border-t border-char/15">
               {SERVICES.map((s) => (
                 <ServiceRow key={s.slug} href={`/services/${s.slug}`} name={s.name} summary={s.summary} />
               ))}
@@ -76,9 +76,7 @@ export default function ServicesIndexPage() {
           refCode="services-cta"
         />
       </main>
-      <div className="pt-16">
-        <SiteFooter />
-      </div>
+      <SiteFooter />
     </div>
   );
 }

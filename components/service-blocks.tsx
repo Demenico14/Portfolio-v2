@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { ServiceFaq } from "@/lib/services";
 import { whatsappLink } from "@/lib/whatsapp";
 
@@ -17,10 +17,10 @@ export function JsonLd({ data }: { data: unknown }) {
 export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="mono-label flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px]">
+      <ol className="font-body flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.08em] text-char sm:text-sm">
         {items.map((item, i) => (
           <li key={item.name} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden="true" className="opacity-40">/</span>}
+            {i > 0 && <span aria-hidden="true" className="text-tangerine">/</span>}
             {item.href ? (
               <Link href={item.href} className="opacity-70 transition-opacity hover:opacity-100">
                 {item.name}
@@ -35,7 +35,22 @@ export function Breadcrumbs({ items }: { items: { name: string; href?: string }[
   );
 }
 
-/** Light-to-deep stage hero, matching the home page's opening. */
+function Arrow({ dark = false }: { dark?: boolean }) {
+  return (
+    <span
+      className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${
+        dark ? "bg-char text-white" : "bg-tangerine text-white"
+      }`}
+    >
+      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+    </span>
+  );
+}
+
+// A loop drawn in the corner of the hero.
+const HERO_LOOP = "M360 40C160 90 120 300 250 360C360 410 380 250 280 220C160 185 100 420 360 560";
+
+/** Blush hero with a giant tangerine headline. */
 export function ServiceHero({
   crumbs,
   title,
@@ -50,48 +65,48 @@ export function ServiceHero({
   refCode: string;
 }) {
   return (
-    <section data-nav-theme="light" className="relative isolate flex min-h-[78svh] flex-col overflow-hidden">
-      <div aria-hidden="true" className="stage-light absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="stage-columns absolute inset-0 -z-10" />
-      <div className="mx-auto w-full max-w-[90rem] px-6 pt-24 text-ink lg:px-12">
-        <Breadcrumbs items={crumbs} />
-      </div>
-      <div className="mx-auto mt-auto grid w-full max-w-[90rem] gap-8 px-6 pb-12 pt-24 sm:pb-16 lg:grid-cols-12 lg:items-end lg:px-12">
-        <h1 className="display text-balance text-[2.3rem] leading-[1.04] text-white sm:text-5xl lg:col-span-8 lg:text-[4rem] xl:text-[4.5rem]">
-          {title}
-        </h1>
-        <div className="lg:col-span-4 lg:pb-2">
-          <p className="max-w-sm text-[0.95rem] leading-relaxed text-white/75">{intro}</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <a href={whatsappLink(whatsapp, refCode)} target="_blank" rel="noopener noreferrer" className="btn-solid">
-              Get a quote
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
-            <Link href="/#contact" className="btn-line text-white">
-              Contact us
-            </Link>
-          </div>
+    <section className="relative isolate overflow-hidden bg-blush px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32">
+      <svg className="pointer-events-none absolute -right-20 top-16 -z-10 hidden h-[85%] w-auto md:block" viewBox="0 0 380 620" fill="none" aria-hidden="true">
+        <path d={HERO_LOOP} stroke="var(--tangerine)" strokeWidth={26} strokeLinecap="round" />
+      </svg>
+      <Breadcrumbs items={crumbs} />
+      <h1 className="font-display mt-8 max-w-6xl text-balance text-[clamp(3rem,8.4vw,7.6rem)] uppercase leading-[0.86] text-tangerine">
+        {title}
+      </h1>
+      <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <p className="font-body max-w-xl text-lg leading-relaxed text-char/80">{intro}</p>
+        <div className="font-body flex flex-wrap gap-2">
+          <a
+            href={whatsappLink(whatsapp, refCode)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 rounded-full bg-char py-1.5 pl-6 pr-1.5 text-sm font-medium text-white"
+          >
+            Get a quote
+            <Arrow />
+          </a>
+          <Link href="/#contact" className="inline-flex items-center rounded-full bg-[#FFF8F4] px-6 py-3 text-sm font-medium text-char transition-colors hover:bg-tangerine hover:text-white">
+            Contact us
+          </Link>
         </div>
       </div>
     </section>
   );
 }
 
-/** FAQ as native <details>, so answers are in the HTML and open without JavaScript. */
+/** FAQ as native <details> chat bubbles, so answers are in the HTML and open without JavaScript. */
 export function FaqList({ faqs }: { faqs: ServiceFaq[] }) {
   return (
-    <ul className="border-t border-ink/15">
+    <ul className="font-body flex flex-col gap-4">
       {faqs.map(({ q, a }) => (
-        <li key={q} className="border-b border-ink/15">
+        <li key={q}>
           <details className="group">
-            <summary className="flex cursor-pointer list-none items-baseline gap-5 py-5 [&::-webkit-details-marker]:hidden">
-              <span aria-hidden="true" className="mono-label w-7 shrink-0 text-[12px] text-signal-deep">
-                <span className="group-open:hidden">[+]</span>
-                <span className="hidden group-open:inline">[–]</span>
-              </span>
-              <h3 className="font-serif text-base font-semibold transition-colors duration-200 hover:text-signal-deep md:text-lg">{q}</h3>
+            <summary className="inline-block cursor-pointer list-none rounded-[22px] rounded-bl-md border-2 border-transparent bg-blush px-5 py-3.5 text-left transition-colors group-open:border-tangerine hover:border-tangerine/40 [&::-webkit-details-marker]:hidden">
+              <h3 className="text-base font-medium text-char md:text-lg">{q}</h3>
             </summary>
-            <p className="max-w-[60ch] pb-6 pl-12 text-[0.95rem] leading-relaxed text-ink/70">{a}</p>
+            <div className="flex justify-end pt-3">
+              <p className="max-w-[34rem] rounded-[22px] rounded-br-md border-2 border-peach bg-[#FFF8F4] px-5 py-4 text-[0.98rem] leading-relaxed text-char/85">{a}</p>
+            </div>
           </details>
         </li>
       ))}
@@ -101,34 +116,36 @@ export function FaqList({ faqs }: { faqs: ServiceFaq[] }) {
 
 export function ServiceRow({ href, name, summary }: { href: string; name: string; summary: string }) {
   return (
-    <li className="border-b border-ink/15">
-      <Link href={href} className="group grid gap-2 py-7 md:grid-cols-12 md:items-baseline md:gap-8">
-        <span className="display text-2xl transition-colors duration-200 group-hover:text-signal-deep md:col-span-5 md:text-[2rem]">
+    <li className="border-b-2 border-char/10 transition-colors hover:border-tangerine">
+      <Link href={href} className="group grid items-center gap-3 py-6 md:grid-cols-12 md:gap-8">
+        <span className="font-display text-[clamp(2rem,4.6vw,3.8rem)] uppercase leading-[0.9] text-char transition-colors duration-200 group-hover:text-tangerine md:col-span-6">
           {name}
         </span>
-        <span className="text-sm leading-relaxed opacity-70 md:col-span-6">{summary}</span>
-        <ArrowRight
-          aria-hidden="true"
-          className="hidden size-5 justify-self-end opacity-50 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:opacity-100 md:col-span-1 md:block"
-        />
+        <span className="font-body leading-relaxed text-char/70 md:col-span-5">{summary}</span>
+        <span className="hidden justify-self-end md:col-span-1 md:block">
+          <Arrow />
+        </span>
       </Link>
     </li>
   );
 }
 
-/** Closing call to action on the dark stage. */
+/** Closing call to action on a tangerine slab. */
 export function QuoteBand({ title, body, whatsapp, refCode }: { title: string; body: string; whatsapp: string; refCode: string }) {
   return (
-    <section data-nav-theme="dark" className="relative overflow-hidden bg-stage-deep text-white">
-      <div aria-hidden="true" className="stage-columns pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="stage-deep-glow pointer-events-none absolute inset-0 opacity-70" />
-      <div className="relative mx-auto grid max-w-[90rem] gap-10 px-6 py-24 md:py-32 lg:grid-cols-12 lg:items-end lg:px-12">
-        <h2 className="display text-balance text-4xl leading-[1.05] md:text-6xl lg:col-span-7">{title}</h2>
+    <section className="bg-cream px-3 pb-3">
+      <div className="font-body grid gap-10 rounded-[28px] bg-tangerine px-6 py-16 text-cream sm:px-12 sm:py-20 lg:grid-cols-12 lg:items-end">
+        <h2 className="font-display text-balance text-[clamp(2.6rem,6vw,5.4rem)] uppercase leading-[0.88] lg:col-span-7">{title}</h2>
         <div className="lg:col-span-4 lg:col-start-9">
-          <p className="leading-relaxed text-white/70">{body}</p>
-          <a href={whatsappLink(whatsapp, refCode)} target="_blank" rel="noopener noreferrer" className="btn-solid mt-6 w-full justify-between">
+          <p className="text-lg leading-relaxed">{body}</p>
+          <a
+            href={whatsappLink(whatsapp, refCode)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-6 inline-flex items-center gap-3 rounded-full bg-char py-1.5 pl-6 pr-1.5 text-sm font-medium text-white"
+          >
             Chat on WhatsApp
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <Arrow />
           </a>
         </div>
       </div>
