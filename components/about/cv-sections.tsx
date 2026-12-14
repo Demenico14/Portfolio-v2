@@ -169,13 +169,19 @@ export function Education() {
   );
 }
 
+const CARD_TONES = [
+  { card: "bg-tangerine text-cream", arrow: "bg-char text-white" },
+  { card: "bg-blush text-char", arrow: "bg-tangerine text-white" },
+  { card: "bg-char text-white", arrow: "bg-tangerine text-white" },
+];
+
 export function Projects() {
   return (
     <section className="bg-cream px-3 pb-28 sm:pb-40">
       <div className="px-1 sm:px-3">
         <SectionHead label="Key projects" title={<>Things I&apos;ve<br />built</>} />
       </div>
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {PROJECTS.map((p, i) => {
           const external = p.href.startsWith("http");
           const Tag = external ? "a" : Link;
@@ -184,11 +190,11 @@ export function Projects() {
               <Tag
                 href={p.href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`group flex h-full flex-col rounded-[28px] p-7 sm:p-10 ${i === 0 ? "bg-tangerine text-cream" : "bg-char text-white"}`}
+                className={`group flex h-full flex-col rounded-[28px] p-7 sm:p-10 ${CARD_TONES[i % CARD_TONES.length].card}`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-display text-[clamp(2.6rem,5.6vw,4.8rem)] uppercase leading-[0.86]">{p.name}</h3>
-                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${i === 0 ? "bg-char text-white" : "bg-tangerine text-white"}`}>
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${CARD_TONES[i % CARD_TONES.length].arrow}`}>
                     <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                   </span>
                 </div>

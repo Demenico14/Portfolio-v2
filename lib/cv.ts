@@ -74,6 +74,12 @@ export const PROJECTS = [
     body: "AI-powered crop yield and disease prediction for smallholder farmers. It analyses satellite imagery and land data to forecast yields and shows the insights through a web interface. My University of Zimbabwe final-year project, and the prototype that won the POTRAZ-NUST symposium.",
   },
   {
+    name: "Rattle Road",
+    tag: "Mobile game · Android",
+    href: "/rattleroad",
+    body: "A cartoon physics hill-driving game across Zimbabwe: eight places to drive, from Harare City and Matobo Hills to Hwange, Kariba, Victoria Falls and Great Zimbabwe, six vehicles from a Rank Runner minibus to a Scotch Cart, and upgrades bought with Baobab coins. Now in early access on Google Play.",
+  },
+  {
     name: "Modern Digital Labs",
     tag: "Software development practice",
     href: "/",
