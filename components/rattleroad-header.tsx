@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 
 const menuItems = [
   { name: "Services", href: "/#services" },
-  { name: "Work", href: "/#projects" },
-  { name: "About", href: "/#why-mdl" },
+  { name: "Work", href: "/#work" },
+  { name: "About", href: "/about" },
   { name: "Contact", href: "/#contact" },
 ];
 

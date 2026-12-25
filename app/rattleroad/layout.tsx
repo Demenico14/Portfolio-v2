@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RATTLE_ROAD_PACKAGE, RATTLE_ROAD_PLAY_LIVE, RATTLE_ROAD_PLAY_URL } from "@/lib/rattleroad";
+import { RATTLE_ROAD_PACKAGE, RATTLE_ROAD_PLAY_URL } from "@/lib/rattleroad";
 
 const description =
   "Rattle Road: Hill Racing is a free cartoon physics hill-driving game across Zimbabwe. Drive minibuses, tractors and scotch carts from Rural Roads to Victoria Falls. No ads, no data collected, plays offline.";
@@ -48,7 +48,7 @@ const jsonLd = {
   image: "https://moderndigitallabs.co.zw/rattleroad/icon.png",
   screenshot: "https://moderndigitallabs.co.zw/rattleroad/02_victoria_falls.jpg",
   identifier: RATTLE_ROAD_PACKAGE,
-  ...(RATTLE_ROAD_PLAY_LIVE ? { installUrl: RATTLE_ROAD_PLAY_URL } : {}),
+  installUrl: RATTLE_ROAD_PLAY_URL,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@id": "https://moderndigitallabs.co.zw/#organization" },
   publisher: { "@id": "https://moderndigitallabs.co.zw/#organization" },

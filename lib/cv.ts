@@ -80,6 +80,12 @@ export const CERTIFICATIONS = [
 
 export const PROJECTS = [
   {
+    name: "CEAZ",
+    tag: "Client website",
+    href: "https://ceaz.co.zw",
+    body: "The website for the Catering Employers' Association of Zimbabwe, the employers' voice in the catering and hospitality industry. It brings collective agreements, wage schedules, labour guidance, membership and association news together in one place.",
+  },
+  {
     name: "Chirimwa",
     tag: "AI & Machine Learning",
     href: "https://chirimwa.co.zw",
@@ -89,7 +95,7 @@ export const PROJECTS = [
     name: "Rattle Road",
     tag: "Mobile game · Android",
     href: "/rattleroad",
-    body: "A cartoon physics hill-driving game across Zimbabwe: eight places to drive, from Harare City and Matobo Hills to Hwange, Kariba, Victoria Falls and Great Zimbabwe, six vehicles from a Rank Runner minibus to a Scotch Cart, and upgrades bought with Baobab coins. Now in early access on Google Play.",
+    body: "A cartoon physics hill-driving game across Zimbabwe: eight places to drive, from Harare City and Matobo Hills to Hwange, Kariba, Victoria Falls and Great Zimbabwe, six vehicles from a Rank Runner minibus to a Scotch Cart, and upgrades bought with Baobab coins. Free on Google Play.",
   },
   {
     name: "Modern Digital Labs",

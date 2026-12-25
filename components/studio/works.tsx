@@ -9,10 +9,21 @@ import PopPill from "./pop-pill";
 
 const WORKS = [
   {
+    name: "CEAZ",
+    tag: "Client website · Catering Employers' Association of Zimbabwe",
+    href: "https://ceaz.co.zw",
+    external: true,
+    wide: true,
+    image: "/work/ceaz.jpg",
+    icon: null,
+    alt: "Homepage of the Catering Employers' Association of Zimbabwe website",
+  },
+  {
     name: "Rattle Road",
     tag: "Mobile game",
     href: "/rattleroad",
     external: false,
+    wide: false,
     image: "/rattleroad/02_victoria_falls.jpg",
     icon: "/rattleroad/icon.png",
     alt: "Rattle Road: driving past Victoria Falls",
@@ -22,6 +33,7 @@ const WORKS = [
     tag: "AI & agriculture",
     href: "https://chirimwa.co.zw",
     external: true,
+    wide: false,
     image: null,
     icon: null,
     alt: "",
@@ -57,6 +69,7 @@ export default function Works() {
           return (
             <motion.li
               key={w.name}
+              className={w.wide ? "md:col-span-2" : ""}
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10% 0px" }}
@@ -67,14 +80,14 @@ export default function Works() {
                 {...(w.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="group block"
               >
-                <div className="relative aspect-[4/3.3] overflow-hidden rounded-2xl bg-tangerine">
+                <div className={`relative overflow-hidden rounded-2xl bg-tangerine ${w.wide ? "aspect-[4/3.3] md:aspect-[2/1]" : "aspect-[4/3.3]"}`}>
                   {w.image ? (
                     <Image
                       src={w.image}
                       alt={w.alt}
                       fill
-                      sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      sizes={w.wide ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
+                      className="object-cover object-left transition-transform duration-700 ease-out group-hover:scale-[1.04] md:object-center"
                     />
                   ) : (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
@@ -91,7 +104,7 @@ export default function Works() {
                     {w.icon ? (
                       <Image src={w.icon} alt="" fill sizes="48px" className="object-cover" />
                     ) : (
-                      <span className="font-display text-2xl text-tangerine">C</span>
+                      <span className="font-display text-2xl text-tangerine">{w.name[0]}</span>
                     )}
                   </span>
                   <div className="min-w-0 flex-1">

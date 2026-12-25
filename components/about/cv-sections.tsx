@@ -181,7 +181,7 @@ export function Projects() {
       <div className="px-1 sm:px-3">
         <SectionHead label="Key projects" title={<>Things I&apos;ve<br />built</>} />
       </div>
-      <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <ul className="grid gap-3 md:grid-cols-2">
         {PROJECTS.map((p, i) => {
           const external = p.href.startsWith("http");
           const Tag = external ? "a" : Link;

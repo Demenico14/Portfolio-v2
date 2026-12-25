@@ -7,8 +7,7 @@ import { ArrowRight, Mountain, PawPrint, Truck, Wrench, Trophy, CloudRain, Bird,
 import { Button } from "@/components/ui/button";
 import { RattleRoadHeader } from "@/components/rattleroad-header";
 import RattleRoadFooter from "@/components/rattleroad-footer";
-import RattleRoadEarlyAccess from "@/components/rattleroad-early-access";
-import { RATTLE_ROAD_PLAY_LIVE, RATTLE_ROAD_PLAY_URL } from "@/lib/rattleroad";
+import { RATTLE_ROAD_PLAY_URL } from "@/lib/rattleroad";
 
 // ─── Motion helpers ───────────────────────────────────────────────────────────
 const fadeUp: Variants = {
@@ -78,23 +77,12 @@ const promises = [
 // ─── Sub-components ───────────────────────────────────────────────────────────
 function PlayButton() {
   const className = "h-12 rounded-full pl-6 pr-5 text-base font-semibold";
-  if (RATTLE_ROAD_PLAY_LIVE) {
-    return (
-      <Button size="lg" className={className} style={{ background: ORANGE, color: NAVY }} asChild>
-        <a href={RATTLE_ROAD_PLAY_URL} target="_blank" rel="noopener noreferrer">
-          Get it on Google Play
-          <ArrowRight className="ml-2 size-4" />
-        </a>
-      </Button>
-    );
-  }
-  // Until the public release, point people at early access instead.
   return (
     <Button size="lg" className={className} style={{ background: ORANGE, color: NAVY }} asChild>
-      <Link href="/rattleroad/early-access">
-        Join early access
+      <a href={RATTLE_ROAD_PLAY_URL} target="_blank" rel="noopener noreferrer">
+        Get it on Google Play
         <ArrowRight className="ml-2 size-4" />
-      </Link>
+      </a>
     </Button>
   );
 }
@@ -320,8 +308,6 @@ export default function RattleRoadPage() {
         </div>
       </section>
 
-      <RattleRoadEarlyAccess />
-
       {/* ══════════ CTA ══════════ */}
       <section className="py-24 md:py-32 border-t border-border" style={{ background: NAVY }}>
         <div className="mx-auto max-w-2xl px-6 text-center">
@@ -343,7 +329,7 @@ export default function RattleRoadPage() {
                 className="h-12 rounded-full px-6 text-base text-white/70 border border-white/15 hover:bg-white/10 hover:text-white"
                 asChild
               >
-                <Link href="/#projects">Back to Work</Link>
+                <Link href="/#work">Back to Work</Link>
               </Button>
             </motion.div>
           </motion.div>

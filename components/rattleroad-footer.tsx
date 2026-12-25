@@ -1,8 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import { RATTLE_ROAD_PLAY_URL } from "@/lib/rattleroad";
 
 const links = [
-  { label: "Early Access", href: "/rattleroad/early-access" },
+  { label: "Google Play", href: RATTLE_ROAD_PLAY_URL },
   { label: "Privacy Policy", href: "/rattleroad/privacy" },
   { label: "Modern Digital Labs", href: "/" },
 ];
